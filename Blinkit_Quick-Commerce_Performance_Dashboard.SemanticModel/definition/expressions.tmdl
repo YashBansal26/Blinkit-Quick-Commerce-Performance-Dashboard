@@ -1,0 +1,7 @@
+expression DataFolder = "C:\BlinkitProject\Data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: cc67b5c7-c9dc-57a0-bf1d-142c7d49de24
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

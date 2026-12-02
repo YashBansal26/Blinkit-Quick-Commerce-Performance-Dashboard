@@ -1,0 +1,86 @@
+/// SIMULATED order lines using real blinkit.com products and prices.
+table OrderItems
+	lineageTag: fdde772b-fbaa-51cd-bbda-1468b9a4a8c4
+
+	measure 'Units Sold' = SUM ( OrderItems[quantity] )
+		formatString: #,0
+		displayFolder: Simulated orders
+		lineageTag: 921dabd6-ca88-5ede-bdfb-2d831608b174
+
+	measure 'Item Sales' = SUM ( OrderItems[line_value_inr] )
+		formatString: \₹#,0
+		displayFolder: Simulated orders
+		lineageTag: 2de9a553-54a5-5c82-86c8-bcb0a0d466c9
+
+	column order_id
+		dataType: string
+		lineageTag: a7c6f764-9efc-549e-87b9-602e189b9d7d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column line_no
+		dataType: int64
+		lineageTag: 620beb4f-01ba-54c1-9a15-7d1ca418760d
+		summarizeBy: none
+		sourceColumn: line_no
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: int64
+		lineageTag: 37a4c3e8-b641-5b9b-a7fd-3c0d94b77453
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: f3ec3874-8d15-5b5a-a50d-0805790f4286
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column selling_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 8fc38193-f0c5-5985-81fe-3ba222acbcdf
+		summarizeBy: sum
+		sourceColumn: selling_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column mrp_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 1d04ee99-6165-5cc6-b983-a18515a0ef08
+		summarizeBy: sum
+		sourceColumn: mrp_inr
+
+		annotation SummarizationSetBy = User
+
+	column line_value_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 0621b48e-e118-564b-bd50-1b9475c4957e
+		summarizeBy: sum
+		sourceColumn: line_value_inr
+
+		annotation SummarizationSetBy = User
+
+	partition OrderItems = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "simulated_order_items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_id", type text}, {"line_no", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"selling_price_inr", type number}, {"mrp_inr", type number}, {"line_value_inr", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,182 @@
+/// Blinkit annual figures FY23-FY26 (Eternal data sheet).
+table Annual
+	lineageTag: 909bb2f4-4bd3-59da-b9f0-7eebb64f98aa
+
+	measure 'Annual NOV (INR bn)' = SUM ( Annual[nov_inr_bn] )
+		formatString: #,0.0
+		lineageTag: e874234b-8ce3-5761-b3a9-377fb84b59dc
+
+	measure 'Annual Revenue (INR bn)' = SUM ( Annual[revenue_inr_bn] )
+		formatString: #,0.0
+		lineageTag: 02e39d98-1567-5201-aea1-f1b9341b4c44
+
+	measure 'Annual Adj EBITDA (INR bn)' = SUM ( Annual[adj_ebitda_inr_bn] )
+		formatString: #,0.00
+		lineageTag: 968f45a7-c7fa-555b-be7f-c246b853c61b
+
+	measure 'Annual Orders (mn)' = SUM ( Annual[orders_mn] )
+		formatString: #,0.0
+		lineageTag: c304e971-6ac7-552a-a93b-3e70ce8efb1c
+
+	column fiscal_year
+		dataType: string
+		lineageTag: ae0f3e81-a898-5018-aad5-b8e71f08e191
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = User
+
+	column fy_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 7986875f-b3b7-5438-9b5a-ba2d2a0a3399
+		summarizeBy: none
+		sourceColumn: fy_end_date
+
+		annotation SummarizationSetBy = User
+
+	column gov_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5d860cd0-2cb0-5fe1-96c2-04d552ace766
+		summarizeBy: sum
+		sourceColumn: gov_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column nov_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 235d3d5d-d4ea-573a-8ca9-d1ac35a2db7a
+		summarizeBy: sum
+		sourceColumn: nov_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column revenue_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3a92201a-a6b8-5b4b-b3cb-9da92f8a5aa0
+		summarizeBy: sum
+		sourceColumn: revenue_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column gross_profit_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7dbb554b-8245-55a0-96b7-6a991796a6a7
+		summarizeBy: sum
+		sourceColumn: gross_profit_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column contribution_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64764f76-d98f-5aa0-80b6-9b0dfd0fc99f
+		summarizeBy: sum
+		sourceColumn: contribution_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column adj_ebitda_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fb0e0852-9475-5246-9dc2-1f2925e2b179
+		summarizeBy: sum
+		sourceColumn: adj_ebitda_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column orders_mn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 29eb58c7-e7b1-5616-80cf-247a09f02806
+		summarizeBy: sum
+		sourceColumn: orders_mn
+
+		annotation SummarizationSetBy = User
+
+	column aov_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 550791ad-80b9-594a-a30c-2ff52b308efc
+		summarizeBy: sum
+		sourceColumn: aov_inr
+
+		annotation SummarizationSetBy = User
+
+	column net_aov_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e1ffc5fc-e631-5fe8-9e8d-438b50afba71
+		summarizeBy: sum
+		sourceColumn: net_aov_inr
+
+		annotation SummarizationSetBy = User
+
+	column avg_mtc_mn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fbc027a4-cb7b-5c37-beb4-b57b00533185
+		summarizeBy: sum
+		sourceColumn: avg_mtc_mn
+
+		annotation SummarizationSetBy = User
+
+	column gov_per_store_day_inr_k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d3523268-39fe-50c6-bdc5-a5ff24a7c90b
+		summarizeBy: sum
+		sourceColumn: gov_per_store_day_inr_k
+
+		annotation SummarizationSetBy = User
+
+	column nov_per_store_day_inr_k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: adf21869-eed5-59cd-99cb-0a303c1d8f54
+		summarizeBy: sum
+		sourceColumn: nov_per_store_day_inr_k
+
+		annotation SummarizationSetBy = User
+
+	column stores_eop
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1248b46b-7210-5b4a-93de-562a5f85b8ad
+		summarizeBy: sum
+		sourceColumn: stores_eop
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: 7f6e7f83-1f8e-5aa2-9cdd-488efab5b20b
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: b3bdfd7d-fe14-52a4-a9bb-8c8d1f718d48
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition Annual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "blinkit_annual_financials.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"fiscal_year", type text}, {"fy_end_date", type date}, {"gov_inr_bn", type number}, {"nov_inr_bn", type number}, {"revenue_inr_bn", type number}, {"gross_profit_inr_bn", type number}, {"contribution_inr_bn", type number}, {"adj_ebitda_inr_bn", type number}, {"orders_mn", type number}, {"aov_inr", type number}, {"net_aov_inr", type number}, {"avg_mtc_mn", type number}, {"gov_per_store_day_inr_k", type number}, {"nov_per_store_day_inr_k", type number}, {"stores_eop", Int64.Type}, {"note", type text}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

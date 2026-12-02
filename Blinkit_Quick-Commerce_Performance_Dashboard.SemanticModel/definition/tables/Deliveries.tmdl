@@ -1,0 +1,182 @@
+/// SIMULATED deliveries. Delivery-time model is an assumption, not reported data.
+table Deliveries
+	lineageTag: 75e01647-a1f4-5580-83e7-37e62917e480
+
+	measure 'Avg Delivery Time (min)' = AVERAGE ( Deliveries[delivery_minutes] )
+		formatString: 0.0
+		displayFolder: Simulated delivery
+		lineageTag: 2206f267-7c41-57ea-8c0c-a992cff80e95
+
+	measure '% Delivered within 10 min' = DIVIDE ( CALCULATE ( COUNTROWS ( Deliveries ), Deliveries[within_10_min] = "Yes" ), COUNTROWS ( Deliveries ) )
+		formatString: 0.0%
+		displayFolder: Simulated delivery
+		lineageTag: 7a97c64e-34db-5f70-881c-98813765add3
+
+	measure '% Delivered within 15 min' = DIVIDE ( CALCULATE ( COUNTROWS ( Deliveries ), Deliveries[within_15_min] = "Yes" ), COUNTROWS ( Deliveries ) )
+		formatString: 0.0%
+		displayFolder: Simulated delivery
+		lineageTag: e945d72a-f8bc-5970-accc-c1f03c559b85
+
+	measure 'Avg Customer Rating' = AVERAGE ( Deliveries[customer_rating] )
+		formatString: 0.00
+		displayFolder: Simulated delivery
+		lineageTag: 9eca6fbc-39e1-562d-87f7-c297d45628ea
+
+	measure 'Avg Distance (km)' = AVERAGE ( Deliveries[distance_km] )
+		formatString: 0.00
+		displayFolder: Simulated delivery
+		lineageTag: ee71646d-c435-5952-9c87-64195333c1db
+
+	measure 'Total Deliveries' = COUNTROWS ( Deliveries )
+		formatString: #,0
+		displayFolder: Simulated delivery
+		lineageTag: 2f2308e7-e86d-5416-97fe-19954e6ca2e5
+
+	measure 'Median Delivery Time (min)' = MEDIAN ( Deliveries[delivery_minutes] )
+		formatString: 0.0
+		displayFolder: Simulated delivery
+		lineageTag: a49daa05-9078-52a2-9e58-2a2c648e3c71
+
+	/// 90% of deliveries arrive within this many minutes
+	measure 'P90 Delivery Time (min)' = PERCENTILE.INC ( Deliveries[delivery_minutes], 0.9 )
+		formatString: 0.0
+		displayFolder: Simulated delivery
+		lineageTag: e0ed3a5f-a371-5a76-91d8-e569e81727c9
+
+	measure 'Avg Pick-Pack Time (min)' = AVERAGE ( Deliveries[pick_pack_minutes] )
+		formatString: 0.0
+		displayFolder: Simulated delivery
+		lineageTag: 5f7efee6-8114-5168-a626-458be0ce2dac
+
+	column delivery_id
+		dataType: string
+		lineageTag: 7e884300-3c14-5838-be5d-c59433f22acf
+		summarizeBy: none
+		sourceColumn: delivery_id
+
+		annotation SummarizationSetBy = User
+
+	column order_id
+		dataType: string
+		lineageTag: 3de133bf-e1cc-53fd-8714-d97282a99353
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column delivery_partner_id
+		dataType: string
+		lineageTag: d225b0dc-bcb9-500b-87d7-7974ca039634
+		summarizeBy: none
+		sourceColumn: delivery_partner_id
+
+		annotation SummarizationSetBy = User
+
+	column store_id
+		dataType: string
+		lineageTag: 66ee4a4e-c470-5f38-a78f-03fbb06235e1
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: b225f9b2-f905-5ad6-b0f8-38dc5bcab7cf
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column distance_km
+		dataType: double
+		formatString: 0.00
+		lineageTag: f9cc212d-12a4-5d8e-8d01-df7ca5562273
+		summarizeBy: average
+		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = User
+
+	column pick_pack_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1219dc25-1ed0-5392-a04a-55a2e66f0064
+		summarizeBy: average
+		sourceColumn: pick_pack_minutes
+
+		annotation SummarizationSetBy = User
+
+	column delivery_minutes
+		dataType: double
+		formatString: 0.0
+		lineageTag: 360ad056-3582-5dc1-98ca-5a5e3fb5b541
+		summarizeBy: average
+		sourceColumn: delivery_minutes
+
+		annotation SummarizationSetBy = User
+
+	column within_10_min
+		dataType: string
+		lineageTag: 06a2f387-65b6-5890-aa71-5b7b0c454dc0
+		summarizeBy: none
+		sourceColumn: within_10_min
+
+		annotation SummarizationSetBy = User
+
+	column within_15_min
+		dataType: string
+		lineageTag: 7f005e7a-8bbc-5850-8bf5-96621eb7888a
+		summarizeBy: none
+		sourceColumn: within_15_min
+
+		annotation SummarizationSetBy = User
+
+	column customer_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: d1bb0237-206f-56b9-96d9-cc184c6361b9
+		summarizeBy: average
+		sourceColumn: customer_rating
+
+		annotation SummarizationSetBy = User
+
+	column data_type
+		dataType: string
+		lineageTag: 9259cef8-9be9-51fe-9536-eede75a72192
+		summarizeBy: none
+		sourceColumn: data_type
+
+		annotation SummarizationSetBy = User
+
+	column delivery_time_bucket
+		dataType: string
+		lineageTag: 2148e895-5584-5793-9da5-0afdedd44a6a
+		summarizeBy: none
+		sourceColumn: delivery_time_bucket
+		sortByColumn: delivery_bucket_order
+
+		annotation SummarizationSetBy = User
+
+	column delivery_bucket_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 418a4e4f-dfce-5cf0-a540-c95e206e771d
+		summarizeBy: none
+		sourceColumn: delivery_bucket_order
+
+		annotation SummarizationSetBy = User
+
+	partition Deliveries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "simulated_deliveries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"delivery_id", type text}, {"order_id", type text}, {"delivery_partner_id", type text}, {"store_id", type text}, {"city", type text}, {"distance_km", type number}, {"pick_pack_minutes", type number}, {"delivery_minutes", type number}, {"within_10_min", type text}, {"within_15_min", type text}, {"customer_rating", Int64.Type}, {"data_type", type text}}, "en-US"),
+				    #"Added Columns" = Table.AddColumn(#"Changed Type", "delivery_time_bucket", each if [delivery_minutes] <= 6 then "0-6 min" else if [delivery_minutes] <= 8 then "6-8 min" else if [delivery_minutes] <= 10 then "8-10 min" else if [delivery_minutes] <= 12 then "10-12 min" else if [delivery_minutes] <= 15 then "12-15 min" else "15+ min", type text),
+				    #"Added Order" = Table.AddColumn(#"Added Columns", "delivery_bucket_order", each if [delivery_minutes] <= 6 then 1 else if [delivery_minutes] <= 8 then 2 else if [delivery_minutes] <= 10 then 3 else if [delivery_minutes] <= 12 then 4 else if [delivery_minutes] <= 15 then 5 else 6, Int64.Type)
+				in
+				    #"Added Order"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,179 @@
+/// Selling price and MRP snapshot per product, blinkit.com 2026-12-02.
+table Pricing
+	lineageTag: f077b368-2791-54e5-ba33-03ba028cf639
+
+	measure 'Avg Selling Price' = AVERAGE ( Pricing[selling_price_inr] )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: 454d572d-6bf0-53ec-97f5-228efddfe7e8
+
+	measure 'Avg MRP' = AVERAGE ( Pricing[mrp_inr] )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: be416bac-0eb2-51e8-a908-c1f6e9cd8de8
+
+	measure 'Discount % vs MRP' = DIVIDE ( SUM ( Pricing[discount_inr] ), SUM ( Pricing[mrp_inr] ) )
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 20bc8803-eed8-594f-9b70-4ceddf062c28
+
+	measure '% Products Discounted' = DIVIDE ( CALCULATE ( COUNTROWS ( Pricing ), Pricing[is_discounted] = "Yes" ), COUNTROWS ( Pricing ) )
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 9d770dec-f8d4-5bd0-a282-d90a1320695b
+
+	measure 'Sample Products Priced' = COUNTROWS ( Pricing )
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: 5de1a7ca-5db8-5c41-b629-7e3fb96c4226
+
+	/// Median selling price per kg, food and grocery categories only (sample); blank when fewer than 5 items
+	measure 'Median Price per kg' = VAR n = CALCULATE ( COUNTROWS ( Pricing ), Pricing[base_unit] = "kg", KEEPFILTERS ( Products[category] IN { "Atta, Rice & Dal", "Oil, Ghee & Masala", "Dry Fruits & Cereals", "Dairy, Bread & Eggs", "Sauces & Spreads", "Bakery & Biscuits", "Chips & Namkeen", "Chicken, Meat & Fish", "Tea, Coffee & Milk Drinks", "Sweets & Chocolates", "Instant Food", "Ice Creams & More", "Vegetables & Fruits", "Drinks & Juices" } ) ) RETURN IF ( n >= 5, CALCULATE ( MEDIAN ( Pricing[price_per_kg_or_litre_inr] ), Pricing[base_unit] = "kg", KEEPFILTERS ( Products[category] IN { "Atta, Rice & Dal", "Oil, Ghee & Masala", "Dry Fruits & Cereals", "Dairy, Bread & Eggs", "Sauces & Spreads", "Bakery & Biscuits", "Chips & Namkeen", "Chicken, Meat & Fish", "Tea, Coffee & Milk Drinks", "Sweets & Chocolates", "Instant Food", "Ice Creams & More", "Vegetables & Fruits", "Drinks & Juices" } ) ) )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: 6bfa25d7-d510-5663-8c8c-51f37b9a8984
+
+	/// Median selling price per litre, food and grocery categories only (sample); blank when fewer than 5 items
+	measure 'Median Price per litre' = VAR n = CALCULATE ( COUNTROWS ( Pricing ), Pricing[base_unit] = "litre", KEEPFILTERS ( Products[category] IN { "Atta, Rice & Dal", "Oil, Ghee & Masala", "Dry Fruits & Cereals", "Dairy, Bread & Eggs", "Sauces & Spreads", "Bakery & Biscuits", "Chips & Namkeen", "Chicken, Meat & Fish", "Tea, Coffee & Milk Drinks", "Sweets & Chocolates", "Instant Food", "Ice Creams & More", "Vegetables & Fruits", "Drinks & Juices" } ) ) RETURN IF ( n >= 5, CALCULATE ( MEDIAN ( Pricing[price_per_kg_or_litre_inr] ), Pricing[base_unit] = "litre", KEEPFILTERS ( Products[category] IN { "Atta, Rice & Dal", "Oil, Ghee & Masala", "Dry Fruits & Cereals", "Dairy, Bread & Eggs", "Sauces & Spreads", "Bakery & Biscuits", "Chips & Namkeen", "Chicken, Meat & Fish", "Tea, Coffee & Milk Drinks", "Sweets & Chocolates", "Instant Food", "Ice Creams & More", "Vegetables & Fruits", "Drinks & Juices" } ) ) )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: eee97017-3ed2-509c-bcef-28d638dee412
+
+	measure 'Median Selling Price (sample)' = MEDIAN ( Pricing[selling_price_inr] )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: 33d96315-3126-5cee-9eb8-ac42f78e6d66
+
+	column product_id
+		dataType: int64
+		lineageTag: 5269a516-8351-5842-be19-5176d9558b8f
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column price_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 8dbfe69f-2377-5722-9eeb-94bb80ea90e3
+		summarizeBy: none
+		sourceColumn: price_date
+
+		annotation SummarizationSetBy = User
+
+	column selling_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 7953e238-6730-5fb8-80e9-5ef4733f8c99
+		summarizeBy: sum
+		sourceColumn: selling_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column mrp_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 7f781b67-3263-5307-9bca-3cdb9695570f
+		summarizeBy: sum
+		sourceColumn: mrp_inr
+
+		annotation SummarizationSetBy = User
+
+	column discount_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 7fec69c1-94b0-5bb9-8395-035b26ac1bee
+		summarizeBy: sum
+		sourceColumn: discount_inr
+
+		annotation SummarizationSetBy = User
+
+	column discount_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: a0bf3520-07fa-56aa-bcc5-45b167ee77f5
+		summarizeBy: average
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = User
+
+	column is_discounted
+		dataType: string
+		lineageTag: c127ff64-2320-565c-8c23-9d90e8b0a9b3
+		summarizeBy: none
+		sourceColumn: is_discounted
+
+		annotation SummarizationSetBy = User
+
+	column price_band
+		dataType: string
+		lineageTag: d94debd9-fc55-5032-8e02-ba6e7d446ebe
+		summarizeBy: none
+		sourceColumn: price_band
+		sortByColumn: price_band_order
+
+		annotation SummarizationSetBy = User
+
+	column storefront_location
+		dataType: string
+		lineageTag: 5e772a78-8799-5d3a-84c3-209a7e3f2f7c
+		summarizeBy: none
+		sourceColumn: storefront_location
+
+		annotation SummarizationSetBy = User
+
+	column pack_qty_base
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0bd08b04-ee7f-53fa-8611-b1ddfd3c6e38
+		summarizeBy: none
+		sourceColumn: pack_qty_base
+
+		annotation SummarizationSetBy = User
+
+	column base_unit
+		dataType: string
+		lineageTag: e2c42e1b-9a1f-532e-8753-91cfb7adb140
+		summarizeBy: none
+		sourceColumn: base_unit
+
+		annotation SummarizationSetBy = User
+
+	column price_per_kg_or_litre_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: fa04f810-1eb1-5149-bc25-ecdb19d9d368
+		summarizeBy: none
+		sourceColumn: price_per_kg_or_litre_inr
+
+		annotation SummarizationSetBy = User
+
+	column price_band_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 950c7261-2e49-5842-b27d-2887e2fbce10
+		summarizeBy: none
+		sourceColumn: price_band_order
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: a51d5439-d650-5a54-9049-8e6eced21012
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition Pricing = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "blinkit_pricing.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"product_id", Int64.Type}, {"price_date", type date}, {"selling_price_inr", type number}, {"mrp_inr", type number}, {"discount_inr", type number}, {"discount_pct", type number}, {"is_discounted", type text}, {"price_band", type text}, {"storefront_location", type text}, {"pack_qty_base", type number}, {"base_unit", type text}, {"price_per_kg_or_litre_inr", type number}, {"price_band_order", Int64.Type}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

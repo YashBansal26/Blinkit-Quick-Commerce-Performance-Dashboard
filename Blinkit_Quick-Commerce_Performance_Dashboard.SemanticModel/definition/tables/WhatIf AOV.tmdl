@@ -1,0 +1,19 @@
+/// What-if parameter (calculated table)
+table 'WhatIf AOV'
+	lineageTag: be315acf-f4c4-5400-b855-aeb356c38fe5
+
+	column 'Net AOV (INR)'
+		dataType: double
+		formatString: #,0
+		lineageTag: 85d521cf-224b-5d51-8e4f-5668daf6d412
+		summarizeBy: none
+		sourceColumn: [Net AOV (INR)]
+
+		annotation SummarizationSetBy = User
+
+	partition 'WhatIf AOV' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 400, 800, 10 ), "Net AOV (INR)", [Value] * 1.0 )
+
+	annotation PBI_Id = 497830b972db34d1768a
+

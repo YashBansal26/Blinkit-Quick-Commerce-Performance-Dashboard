@@ -1,0 +1,94 @@
+/// Register of every dataset in the model, its type (official, derived, self-collected, simulated) and source.
+table Sources
+	lineageTag: 44175931-0428-59e3-8762-2f67401e7774
+
+	measure Datasets = COUNTROWS ( Sources )
+		formatString: #,0
+		displayFolder: Sources
+		lineageTag: 18017e63-f1cc-52a2-b74d-29a0973faa06
+
+	measure 'Rows in Model' = SUM ( Sources[rows] )
+		formatString: #,0
+		displayFolder: Sources
+		lineageTag: b3bc1246-23a0-53a6-bd79-cab63f044f04
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e01f5052-2782-548c-9a86-a0d9e47519a2
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column file
+		dataType: string
+		lineageTag: 4177ed68-1abd-5a72-8bd6-489736cf5402
+		summarizeBy: none
+		sourceColumn: file
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column contents
+		dataType: string
+		lineageTag: b2d3ac13-4e91-51ab-bab9-f73d6fb989c3
+		summarizeBy: none
+		sourceColumn: contents
+
+		annotation SummarizationSetBy = User
+
+	column data_type
+		dataType: string
+		lineageTag: 1e7d64e3-4403-5d39-a49b-6ac58c00e2f1
+		summarizeBy: none
+		sourceColumn: data_type
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 603c6ba7-7572-549b-95a7-6fe7eb8732bd
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column link
+		dataType: string
+		lineageTag: c70e84d2-7fb1-5be3-a565-1b3a67949264
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: link
+
+		annotation SummarizationSetBy = User
+
+	column rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9e7ff338-489d-5fbf-a9bd-18070b2a90c9
+		summarizeBy: none
+		sourceColumn: rows
+
+		annotation SummarizationSetBy = User
+
+	column notes
+		dataType: string
+		lineageTag: a8004a54-b5c0-5855-914b-0ec10ff8633e
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = User
+
+	partition Sources = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "data_sources_register.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"sort_order", Int64.Type}, {"file", type text}, {"contents", type text}, {"data_type", type text}, {"source", type text}, {"link", type text}, {"rows", Int64.Type}, {"notes", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

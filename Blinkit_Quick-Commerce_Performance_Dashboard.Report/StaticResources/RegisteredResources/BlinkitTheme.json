@@ -1,0 +1,29 @@
+{
+  "name": "Blinkit",
+  "dataColors": [
+    "#0C831F",
+    "#F8CB46",
+    "#5B6770",
+    "#E4572E",
+    "#2E86AB",
+    "#8E6C8A",
+    "#A3B18A",
+    "#F4A259"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F1F1F",
+  "tableAccent": "#0C831F",
+  "good": "#0C831F",
+  "bad": "#E4572E",
+  "neutral": "#F8CB46",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F1F1F"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#5B6770"
+    }
+  }
+}

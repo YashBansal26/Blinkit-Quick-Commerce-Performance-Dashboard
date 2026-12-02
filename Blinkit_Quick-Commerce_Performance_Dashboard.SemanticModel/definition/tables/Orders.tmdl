@@ -1,0 +1,211 @@
+/// SIMULATED orders (1 row = 20,000 real orders), Apr-Sep 2026, calibrated to Eternal-reported Blinkit orders and net AOV.
+table Orders
+	lineageTag: bd2625a0-d04f-5b7c-bbc7-01bd33c61f4f
+
+	measure 'Total Orders' = COUNTROWS ( Orders )
+		formatString: #,0
+		displayFolder: Simulated orders
+		lineageTag: f11cacf3-575e-5dc0-b8d6-07e820875af2
+
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( Orders ), Orders[order_status] = "Delivered" )
+		formatString: #,0
+		displayFolder: Simulated orders
+		lineageTag: 752da7e9-0bc4-54dc-b807-4053c1b4d85c
+
+	measure 'Sales Value' = CALCULATE ( SUM ( Orders[order_value_inr] ), Orders[order_status] = "Delivered" )
+		formatString: \₹#,0
+		displayFolder: Simulated orders
+		lineageTag: 290f9dfe-e34f-58c1-8c3b-11f766299636
+
+	measure 'Avg Order Value' = DIVIDE ( [Sales Value], [Delivered Orders] )
+		formatString: \₹#,0
+		displayFolder: Simulated orders
+		lineageTag: e173a1b1-9942-536d-b18b-e08078cf2f81
+
+	measure 'Cancellation Rate' = DIVIDE ( CALCULATE ( COUNTROWS ( Orders ), Orders[order_status] = "Cancelled" ), [Total Orders] )
+		formatString: 0.0%
+		displayFolder: Simulated orders
+		lineageTag: f085dd46-1bc7-5a72-b529-f2152cccb535
+
+	measure Customers = DISTINCTCOUNT ( Orders[customer_id] )
+		formatString: #,0
+		displayFolder: Simulated orders
+		lineageTag: 1746054e-d51b-59d0-b00c-8b628d179210
+
+	measure 'Orders per Customer' = DIVIDE ( [Total Orders], [Customers] )
+		formatString: 0.0
+		displayFolder: Simulated orders
+		lineageTag: 4e1b4743-661a-5a22-a665-09981a7a48c8
+
+	measure 'Discount vs MRP %' = DIVIDE ( SUM ( Orders[discount_vs_mrp_inr] ), SUM ( Orders[mrp_value_inr] ) )
+		formatString: 0.0%
+		displayFolder: Simulated orders
+		lineageTag: 04bc03d9-bc01-5755-b61f-603d2eb6d927
+
+	measure 'Avg Items per Order' = AVERAGE ( Orders[units] )
+		formatString: 0.0
+		displayFolder: Simulated orders
+		lineageTag: da7bca0a-7841-5f80-adf1-9272350505c3
+
+	measure 'Sales MoM %' = VAR cur = [Sales Value] VAR prev = CALCULATE ( [Sales Value], DATEADD ( Calendar[Date], -1, MONTH ) ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: Simulated orders
+		lineageTag: 737d822d-f14c-55d9-9ad9-aa156acd78b2
+
+	measure 'Cancelled Orders' = CALCULATE ( COUNTROWS ( Orders ), Orders[order_status] = "Cancelled" )
+		formatString: #,0
+		displayFolder: Simulated orders
+		lineageTag: 1cff73ec-3368-5862-b13a-9620b74a92e6
+
+	measure 'Peak Order Hour' = VAR t = TOPN ( 1, VALUES ( Orders[order_hour] ), [Total Orders], DESC ) RETURN FORMAT ( MAXX ( t, Orders[order_hour] ), "00" ) & ":00"
+		displayFolder: Simulated orders
+		lineageTag: e915732a-9201-564d-b385-6a9d6fede48c
+
+	measure 'Peak Hour Share' = VAR t = TOPN ( 1, VALUES ( Orders[order_hour] ), [Total Orders], DESC ) RETURN DIVIDE ( CALCULATE ( [Total Orders], t ), [Total Orders] )
+		formatString: 0.0%
+		displayFolder: Simulated orders
+		lineageTag: 6f86953c-e712-5c3a-a792-c54977d0e825
+
+	measure 'Title City Sales' = "Delivered sales by city" & IF ( ISFILTERED ( Orders[city] ), " (filtered: " & CONCATENATEX ( VALUES ( Orders[city] ), Orders[city], ", " ) & ")", "" )
+		displayFolder: Titles
+		lineageTag: eeb98908-5e69-58df-92a2-7ea6c186d30f
+
+	column order_id
+		dataType: string
+		lineageTag: fbd12abc-3321-53c7-8922-0cdf89e50fc8
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column order_datetime
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:mm
+		lineageTag: 1ab65941-57f1-5e31-8208-eacbcba02e8e
+		summarizeBy: none
+		sourceColumn: order_datetime
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 03c3a822-f59c-5e93-be78-c845366d0088
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+	column order_hour
+		dataType: int64
+		lineageTag: 78ccd7fa-3589-54fa-99c2-4047b3d4d803
+		summarizeBy: none
+		sourceColumn: order_hour
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: string
+		lineageTag: 6e54e2c8-86a8-531e-8857-65816c9b1261
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	column store_id
+		dataType: string
+		lineageTag: 03b15266-2581-5414-bb7d-7994e77457b2
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: 01dbaa2b-1b5e-5036-a544-10eeaf114de0
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column line_items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95285cb5-66cf-5e82-9f9e-f1cf6d5b2443
+		summarizeBy: sum
+		sourceColumn: line_items
+
+		annotation SummarizationSetBy = User
+
+	column units
+		dataType: int64
+		formatString: #,0
+		lineageTag: 080d82dd-74a5-51e6-bd9a-48e40dc356f5
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = User
+
+	column order_value_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 047bd22c-3b01-504b-a771-41405541bc14
+		summarizeBy: sum
+		sourceColumn: order_value_inr
+
+		annotation SummarizationSetBy = User
+
+	column mrp_value_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 2b5bfd8a-ca7c-5e63-aa14-63ddc2deb502
+		summarizeBy: sum
+		sourceColumn: mrp_value_inr
+
+		annotation SummarizationSetBy = User
+
+	column discount_vs_mrp_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: d424120d-692f-54bc-a381-3567b3ee2363
+		summarizeBy: sum
+		sourceColumn: discount_vs_mrp_inr
+
+		annotation SummarizationSetBy = User
+
+	column payment_method
+		dataType: string
+		lineageTag: 94892941-14e5-5851-97cf-f2298bc9dfe2
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = User
+
+	column order_status
+		dataType: string
+		lineageTag: 58f6ecd7-5061-5ee1-bd45-f7fc624f7c16
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = User
+
+	column data_type
+		dataType: string
+		lineageTag: f444f780-2b39-5b4c-a81a-d2fe80eb3646
+		summarizeBy: none
+		sourceColumn: data_type
+
+		annotation SummarizationSetBy = User
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "simulated_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_id", type text}, {"order_datetime", type datetime}, {"order_date", type date}, {"order_hour", Int64.Type}, {"customer_id", type text}, {"store_id", type text}, {"city", type text}, {"line_items", Int64.Type}, {"units", Int64.Type}, {"order_value_inr", type number}, {"mrp_value_inr", type number}, {"discount_vs_mrp_inr", type number}, {"payment_method", type text}, {"order_status", type text}, {"data_type", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d988513d1899eae9483b",
+  "displayName": "What-If Scenarios",
+  "displayOption": "FitToPage",
+  "height": 760,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "bda73345b2c6f8431a5d",
+      "target": "7a18bd8e7960a45d8381",
+      "type": "NoFilter"
+    },
+    {
+      "source": "638e3e5fa7e31e77993b",
+      "target": "feeb4489c31c8a426559",
+      "type": "NoFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F1'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F1'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

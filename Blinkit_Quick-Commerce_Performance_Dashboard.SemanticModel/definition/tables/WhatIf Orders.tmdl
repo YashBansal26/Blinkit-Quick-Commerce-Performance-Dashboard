@@ -1,0 +1,75 @@
+/// What-if parameter (calculated table)
+table 'WhatIf Orders'
+	lineageTag: fa498f98-4b5a-5b0a-8035-609199ef84c4
+
+	measure 'WI Orders' = SELECTEDVALUE ( 'WhatIf Orders'[Quarterly Orders (mn)], 300 )
+		formatString: #,0
+		displayFolder: What-if
+		lineageTag: 732d4c5f-231f-5098-a3a8-82b17bf70617
+
+	measure 'WI Net AOV' = SELECTEDVALUE ( 'WhatIf AOV'[Net AOV (INR)], 530 )
+		formatString: \₹#,0
+		displayFolder: What-if
+		lineageTag: dc82fe5a-8fad-5852-b304-78d8b9226072
+
+	measure 'WI Margin' = SELECTEDVALUE ( 'WhatIf Margin'[Adj EBITDA Margin], 0.02 )
+		formatString: 0.0%
+		displayFolder: What-if
+		lineageTag: e259ac9d-4850-5961-99ec-3823c305df49
+
+	/// Orders (mn) x net AOV (INR) / 1000
+	measure 'Projected NOV (INR bn)' = [WI Orders] * [WI Net AOV] / 1000
+		formatString: #,0.0
+		displayFolder: What-if
+		lineageTag: 85d55ff1-d07e-5e9d-a75d-9c02dce81540
+
+	measure 'Projected NOV (INR crore)' = [WI Orders] * [WI Net AOV] / 10
+		formatString: #,0
+		displayFolder: What-if
+		lineageTag: 939b983f-2818-5562-af3b-8c2e0a728bef
+
+	measure 'Projected Adj EBITDA (INR bn)' = [Projected NOV (INR bn)] * [WI Margin]
+		formatString: #,0.00
+		displayFolder: What-if
+		lineageTag: 0e5cb069-b474-559a-8575-9bc935fd73f0
+
+	measure 'Projected Adj EBITDA (INR crore)' = [Projected NOV (INR crore)] * [WI Margin]
+		formatString: #,0
+		displayFolder: What-if
+		lineageTag: f3c6e883-5607-58fb-b00a-805d41da5c71
+
+	measure 'Projected Annual NOV (INR bn)' = [Projected NOV (INR bn)] * 4
+		formatString: #,0
+		displayFolder: What-if
+		lineageTag: 32813ad3-ad96-504c-a8aa-226dc48d7af1
+
+	measure 'Projected NOV vs Latest Actual' = VAR a = CALCULATE ( [Latest NOV], REMOVEFILTERS ( Quarterly ) ) RETURN DIVIDE ( [Projected NOV (INR bn)] - a, a )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: What-if
+		lineageTag: f62d14f0-eae6-5ea0-91d8-45da6bd870e6
+
+	measure 'Actual Latest NOV (INR bn)' = CALCULATE ( [Latest NOV], REMOVEFILTERS ( Quarterly ) )
+		formatString: #,0.0
+		displayFolder: What-if
+		lineageTag: 7fd4c45c-297a-5072-84ff-458218a7fd00
+
+	measure 'Actual Latest Adj EBITDA (INR bn)' = CALCULATE ( [Latest Adj EBITDA], REMOVEFILTERS ( Quarterly ) )
+		formatString: #,0.00
+		displayFolder: What-if
+		lineageTag: b8983c60-fdab-539a-8b39-3fcfc616acfc
+
+	column 'Quarterly Orders (mn)'
+		dataType: double
+		formatString: #,0
+		lineageTag: 2315a9d3-3f5e-57bc-8ff4-397ad8971530
+		summarizeBy: none
+		sourceColumn: [Quarterly Orders (mn)]
+
+		annotation SummarizationSetBy = User
+
+	partition 'WhatIf Orders' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 100, 600, 10 ), "Quarterly Orders (mn)", [Value] * 1.0 )
+
+	annotation PBI_Id = 2401a45f0cd2edc49ee7
+

@@ -1,0 +1,22 @@
+relationship d1b7d2c2-882f-5106-acb2-c9244f245e44
+	fromColumn: OrderItems.order_id
+	toColumn: Orders.order_id
+
+relationship ac4e40db-23d6-58df-a81e-12096f33e41c
+	fromColumn: Deliveries.order_id
+	toColumn: Orders.order_id
+
+relationship df32a1b9-8398-5596-9e8f-f28b456590f5
+	fromColumn: OrderItems.product_id
+	toColumn: Products.product_id
+
+relationship 9d49e6f7-cc53-523c-b283-c4a6660adc46
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Pricing.product_id
+	toColumn: Products.product_id
+
+relationship 2e5dae1b-000b-5c5e-97ed-6aa069f7c3e5
+	fromColumn: Orders.order_date
+	toColumn: Calendar.Date
+

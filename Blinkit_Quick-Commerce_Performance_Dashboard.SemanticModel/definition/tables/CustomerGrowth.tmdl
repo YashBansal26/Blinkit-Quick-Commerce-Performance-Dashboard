@@ -1,0 +1,111 @@
+/// Average monthly transacting customers and derived growth metrics.
+table CustomerGrowth
+	lineageTag: d382fbba-37ae-5e73-9e50-60b5b0230a11
+
+	measure 'Net New Customers (mn)' = SUM ( CustomerGrowth[net_new_mtc_mn] )
+		formatString: #,0.0
+		lineageTag: 6abba728-8c57-5ee0-8a7d-5942d2399b6f
+
+	measure 'Customer QoQ Growth %' = DIVIDE ( SUM ( CustomerGrowth[qoq_growth_pct] ), 100 )
+		formatString: 0.0%
+		lineageTag: ae2582a3-e9c7-57e9-9468-b4908ccfaac6
+
+	measure 'Orders per Customer (monthly)' = AVERAGE ( CustomerGrowth[orders_per_mtc_per_month] )
+		formatString: 0.00
+		lineageTag: 55ca4f7a-8a4f-5362-83b0-59d034c95f52
+
+	measure 'Color Net New Customers' = VAR cur = SELECTEDVALUE ( CustomerGrowth[quarter_index] ) VAR mx = CALCULATE ( MAX ( CustomerGrowth[quarter_index] ), ALLSELECTED ( CustomerGrowth ) ) RETURN IF ( [Net New Customers (mn)] < 0, "#D64545", IF ( cur = mx, "#0C831F", "#9CCBA4" ) )
+		displayFolder: Design
+		lineageTag: 845f86c4-c1f5-5c54-88ab-e376e360786e
+
+	column quarter
+		dataType: string
+		lineageTag: 82750fe0-d0ca-5f8d-81b8-4065f4805442
+		summarizeBy: none
+		sourceColumn: quarter
+		sortByColumn: quarter_index
+
+		annotation SummarizationSetBy = User
+
+	column quarter_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: d92c2049-cd51-59a4-a330-8e8d1323f63f
+		summarizeBy: none
+		sourceColumn: quarter_end_date
+
+		annotation SummarizationSetBy = User
+
+	column quarter_index
+		dataType: int64
+		lineageTag: 71b8e944-f65a-50d5-9ed4-157f2a5d8371
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+		annotation SummarizationSetBy = User
+
+	column avg_monthly_transacting_customers_mn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 313602c7-f9b3-5684-bf29-70ecd85efa9b
+		summarizeBy: sum
+		sourceColumn: avg_monthly_transacting_customers_mn
+
+		annotation SummarizationSetBy = User
+
+	column net_new_mtc_mn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 28c9e19d-18f7-50f5-af9a-50b35bf96d10
+		summarizeBy: sum
+		sourceColumn: net_new_mtc_mn
+
+		annotation SummarizationSetBy = User
+
+	column qoq_growth_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2ae72479-267b-5bff-9c44-e9af48bf2fb1
+		summarizeBy: sum
+		sourceColumn: qoq_growth_pct
+
+		annotation SummarizationSetBy = User
+
+	column orders_mn
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7c308268-6cd8-59dc-b0b2-9e8ac4201df4
+		summarizeBy: sum
+		sourceColumn: orders_mn
+
+		annotation SummarizationSetBy = User
+
+	column orders_per_mtc_per_month
+		dataType: double
+		formatString: 0.00
+		lineageTag: 043fbacf-1628-5f1a-9e75-9f999f8be731
+		summarizeBy: sum
+		sourceColumn: orders_per_mtc_per_month
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 2eaae2ed-20b2-5588-adc4-9c74bdccb6bd
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition CustomerGrowth = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "blinkit_customer_growth.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"quarter", type text}, {"quarter_end_date", type date}, {"quarter_index", Int64.Type}, {"avg_monthly_transacting_customers_mn", type number}, {"net_new_mtc_mn", type number}, {"qoq_growth_pct", type number}, {"orders_mn", type number}, {"orders_per_mtc_per_month", type number}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

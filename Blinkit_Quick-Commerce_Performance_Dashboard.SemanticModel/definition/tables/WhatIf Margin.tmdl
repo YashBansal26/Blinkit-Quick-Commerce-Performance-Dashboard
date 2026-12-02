@@ -1,0 +1,19 @@
+/// What-if parameter (calculated table)
+table 'WhatIf Margin'
+	lineageTag: 38798fc1-77dc-597e-881a-5051b8bb1976
+
+	column 'Adj EBITDA Margin'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e23fa70b-a01e-51be-8d73-281ee5a929d1
+		summarizeBy: none
+		sourceColumn: [Adj EBITDA Margin]
+
+		annotation SummarizationSetBy = User
+
+	partition 'WhatIf Margin' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( -30, 80, 5 ), "Adj EBITDA Margin", [Value] / 1000 )
+
+	annotation PBI_Id = c2877b808503afa36f23
+

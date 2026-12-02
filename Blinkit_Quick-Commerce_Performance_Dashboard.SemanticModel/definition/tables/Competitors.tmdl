@@ -1,0 +1,164 @@
+/// Blinkit vs Swiggy Instamart (quarterly) and Zepto (annual) from public disclosures.
+table Competitors
+	lineageTag: 38a012fd-155e-539e-8036-004c111942c8
+
+	measure 'Metric Value' = SUM ( Competitors[value] )
+		formatString: #,0.00
+		displayFolder: Competition
+		lineageTag: c10f5800-1541-57b9-ad9a-31bc985e8b0d
+
+	measure 'Qtr NOV (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "NOV", Competitors[period_type] = "Quarter" )
+		formatString: #,0.0
+		displayFolder: Competition
+		lineageTag: b52a032c-2056-5cfc-b1e7-fffd1ef56e3f
+
+	measure 'Qtr GOV (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "GOV", Competitors[period_type] = "Quarter" )
+		formatString: #,0.0
+		displayFolder: Competition
+		lineageTag: 6f63fd1c-00d1-5671-9d08-e1c0b354b9b1
+
+	measure 'Qtr Adj EBITDA (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "Adjusted EBITDA", Competitors[period_type] = "Quarter" )
+		formatString: #,0.00
+		displayFolder: Competition
+		lineageTag: ff0397bc-e1de-5794-8444-b489b4491630
+
+	measure 'Qtr Customers (mn)' = CALCULATE ( [Metric Value], Competitors[metric] = "Avg monthly transacting customers", Competitors[period_type] = "Quarter" )
+		formatString: #,0.0
+		displayFolder: Competition
+		lineageTag: 6ac5acd5-4d4c-5a2d-b553-0bc9ee8d3490
+
+	measure 'Qtr Dark Stores' = CALCULATE ( [Metric Value], Competitors[metric] = "Dark stores (end of period)", Competitors[period_type] = "Quarter" )
+		formatString: #,0
+		displayFolder: Competition
+		lineageTag: 1d70a5b2-4593-59e6-9cf8-49a50ee70814
+
+	measure 'Qtr Contribution (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "Contribution", Competitors[period_type] = "Quarter" )
+		formatString: #,0.00
+		displayFolder: Competition
+		lineageTag: 7008bdbf-9139-5303-9a78-82b228f5568f
+
+	measure 'Comp Annual Revenue (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "Revenue", Competitors[period_type] = "Fiscal year" )
+		formatString: #,0.0
+		displayFolder: Competition
+		lineageTag: d5f4a087-4d46-586f-bd18-5175b764c877
+
+	measure 'Comp Annual Adj EBITDA (INR bn)' = CALCULATE ( [Metric Value], Competitors[metric] = "Adjusted EBITDA", Competitors[period_type] = "Fiscal year" )
+		formatString: #,0.0
+		displayFolder: Competition
+		lineageTag: 0449b3af-86b3-5c7c-85ac-851249f84fdd
+
+	measure 'Adj EBITDA % of NOV (Qtr)' = DIVIDE ( [Qtr Adj EBITDA (INR bn)], [Qtr NOV (INR bn)] )
+		formatString: 0.0%
+		displayFolder: Competition
+		lineageTag: d022793d-485d-57dc-a525-941b273b38c7
+
+	measure 'Blinkit NOV Share vs Instamart' = VAR b = CALCULATE ( [Qtr NOV (INR bn)], Competitors[platform] = "Blinkit" ) VAR i = CALCULATE ( [Qtr NOV (INR bn)], Competitors[platform] = "Instamart" ) RETURN DIVIDE ( b, b + i )
+		formatString: 0.0%
+		displayFolder: Competition
+		lineageTag: 8baf0ed3-2bba-5d3a-baa3-6d2450e5e052
+
+	measure 'Latest Blinkit Share of Two-Company NOV' = CALCULATE ( [Blinkit NOV Share vs Instamart], Competitors[period] = "Q2FY27" )
+		formatString: 0.0%
+		displayFolder: Competition
+		lineageTag: c349389b-bbfd-5e4d-95d9-ce1036d57b9a
+
+	measure 'Blinkit Stores vs Instamart (x)' = DIVIDE ( CALCULATE ( [Qtr Dark Stores], Competitors[platform] = "Blinkit", Competitors[period] = "Q2FY27" ), CALCULATE ( [Qtr Dark Stores], Competitors[platform] = "Instamart", Competitors[period] = "Q2FY27" ) )
+		formatString: 0.0"x"
+		displayFolder: Competition
+		lineageTag: 0a29c5b3-3f98-58b3-a4a5-dcee7df92d28
+
+	column company
+		dataType: string
+		lineageTag: fbee18cc-3444-5751-99f5-8e61fc807e2f
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = User
+
+	column platform
+		dataType: string
+		lineageTag: d4fdf726-fab3-5093-915a-7be1cb78efe2
+		summarizeBy: none
+		sourceColumn: platform
+
+		annotation SummarizationSetBy = User
+
+	column period_type
+		dataType: string
+		lineageTag: 1f504d4c-91f4-50a8-a310-4aa9765467ee
+		summarizeBy: none
+		sourceColumn: period_type
+
+		annotation SummarizationSetBy = User
+
+	column period
+		dataType: string
+		lineageTag: 15cb3f28-f276-55fc-baf5-69e6aa489583
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_end_date
+
+		annotation SummarizationSetBy = User
+
+	column period_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 9e9d9c5c-22e7-5258-a5d8-20e85d85ecf5
+		summarizeBy: none
+		sourceColumn: period_end_date
+
+		annotation SummarizationSetBy = User
+
+	column metric
+		dataType: string
+		lineageTag: 448bc49a-31d7-571a-b81f-f1e6891ab8dc
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a0fc3461-efa8-5ba1-b048-0f591b5e7276
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	column unit
+		dataType: string
+		lineageTag: 57757207-15af-5c0d-96bd-fb3450db0f30
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: deab66dd-c3eb-5e5c-88a7-2c02a167e6c8
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 10509736-6618-5e01-9cac-1cd3c1af8844
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition Competitors = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "competitor_performance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"company", type text}, {"platform", type text}, {"period_type", type text}, {"period", type text}, {"period_end_date", type date}, {"metric", type text}, {"value", type number}, {"unit", type text}, {"note", type text}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

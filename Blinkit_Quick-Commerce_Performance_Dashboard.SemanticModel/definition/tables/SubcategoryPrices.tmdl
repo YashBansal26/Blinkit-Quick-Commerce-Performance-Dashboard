@@ -1,0 +1,164 @@
+/// Price statistics for all 5,961 products found across 251 Blinkit subcategories.
+table SubcategoryPrices
+	lineageTag: 1ebf17f3-a16a-5f12-a2c9-d2129b9cfa49
+
+	measure 'Products Scraped' = SUM ( SubcategoryPrices[products_listed] )
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: fb801f4d-4101-5280-81fa-682fc8af09c1
+
+	measure Subcategories = COUNTROWS ( SubcategoryPrices )
+		formatString: #,0
+		displayFolder: Pricing
+		lineageTag: 43ecf49e-4073-5e2b-aa30-687f74450ba9
+
+	measure 'In-Stock Rate' = DIVIDE ( SUM ( SubcategoryPrices[products_in_stock] ), SUM ( SubcategoryPrices[products_listed] ) )
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 78291e85-85f6-58e2-a792-633fda785269
+
+	measure 'Typical Price (median)' = MEDIAN ( SubcategoryPrices[median_price_inr] )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: 42cac56c-c6e9-5939-9f01-f96d576c9083
+
+	measure 'Share Discounted' = DIVIDE ( SUM ( SubcategoryPrices[products_discounted] ), SUM ( SubcategoryPrices[products_listed] ) )
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: 29ee6882-29bf-5928-b814-e53c0601aa30
+
+	measure 'Avg Listed Price' = DIVIDE ( SUMX ( SubcategoryPrices, SubcategoryPrices[avg_price_inr] * SubcategoryPrices[products_listed] ), SUM ( SubcategoryPrices[products_listed] ) )
+		formatString: \₹#,0
+		displayFolder: Pricing
+		lineageTag: b132c833-523b-5cbc-bafb-fbbde0b5add3
+
+	measure 'Avg Discount (when discounted)' = DIVIDE ( SUMX ( SubcategoryPrices, SubcategoryPrices[avg_discount_pct_when_discounted] * SubcategoryPrices[products_discounted] ), SUM ( SubcategoryPrices[products_discounted] ) ) / 100
+		formatString: 0.0%
+		displayFolder: Pricing
+		lineageTag: bd3b955e-e51e-5ece-a93c-a755d1fedf05
+
+	column category
+		dataType: string
+		lineageTag: 892c1c75-7d69-5334-8cce-6cf157bd11f7
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column subcategory
+		dataType: string
+		lineageTag: b67d09df-fdd4-5b95-9b0e-edafa09c9e20
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = User
+
+	column products_listed
+		dataType: int64
+		formatString: #,0
+		lineageTag: 405551e2-d2d6-52ee-b266-f97e844425be
+		summarizeBy: sum
+		sourceColumn: products_listed
+
+		annotation SummarizationSetBy = User
+
+	column products_in_stock
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4fa1acca-361e-5cbf-a512-bdd2fd506028
+		summarizeBy: sum
+		sourceColumn: products_in_stock
+
+		annotation SummarizationSetBy = User
+
+	column min_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: a04d2321-343f-5a57-adf7-a01ab3787e1d
+		summarizeBy: min
+		sourceColumn: min_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column median_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 1a1e7117-7896-5b83-bb25-74e568fc1f0f
+		summarizeBy: average
+		sourceColumn: median_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column avg_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: db64596f-30e7-5f21-90d1-7066d29aae2c
+		summarizeBy: average
+		sourceColumn: avg_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column max_price_inr
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 69296f11-a07b-5130-92b4-cde1b090a3ef
+		summarizeBy: max
+		sourceColumn: max_price_inr
+
+		annotation SummarizationSetBy = User
+
+	column products_discounted
+		dataType: int64
+		formatString: #,0
+		lineageTag: a6fe8128-9b39-5046-bd0e-dfc0155ca0bb
+		summarizeBy: sum
+		sourceColumn: products_discounted
+
+		annotation SummarizationSetBy = User
+
+	column avg_discount_pct_when_discounted
+		dataType: double
+		formatString: 0.0
+		lineageTag: 14159f72-94c5-5feb-a26e-89575501bea5
+		summarizeBy: average
+		sourceColumn: avg_discount_pct_when_discounted
+
+		annotation SummarizationSetBy = User
+
+	column collected_on
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 5a6d7a27-fd6e-5af2-ab12-cda5528d68e9
+		summarizeBy: none
+		sourceColumn: collected_on
+
+		annotation SummarizationSetBy = User
+
+	column storefront_location
+		dataType: string
+		lineageTag: aafd1553-d7d5-56c8-bc5c-176334d022e6
+		summarizeBy: none
+		sourceColumn: storefront_location
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 4914f28a-28cd-5788-93c2-d51990a4a439
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition SubcategoryPrices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "blinkit_subcategory_price_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"category", type text}, {"subcategory", type text}, {"products_listed", Int64.Type}, {"products_in_stock", Int64.Type}, {"min_price_inr", type number}, {"median_price_inr", type number}, {"avg_price_inr", type number}, {"max_price_inr", type number}, {"products_discounted", Int64.Type}, {"avg_discount_pct_when_discounted", type number}, {"collected_on", type date}, {"storefront_location", type text}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

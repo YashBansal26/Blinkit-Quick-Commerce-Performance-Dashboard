@@ -1,0 +1,470 @@
+/// Blinkit quick commerce quarterly KPIs, Q1FY23-Q2FY27. Source: Eternal Ltd investor data sheet.
+table Quarterly
+	lineageTag: c1a722f9-2897-5cb0-8f51-19fc303930f3
+
+	/// Net order value: GOV less discounts
+	measure 'NOV (INR bn)' = SUM ( Quarterly[nov_inr_bn] )
+		formatString: #,0.0
+		displayFolder: Official KPIs
+		lineageTag: 70e54577-8b5f-5187-a242-2559a933ecb2
+
+	measure 'GOV (INR bn)' = SUM ( Quarterly[gov_inr_bn] )
+		formatString: #,0.0
+		displayFolder: Official KPIs
+		lineageTag: e1b43e16-5970-5740-b5ca-036b03720198
+
+	measure 'Revenue (INR bn)' = SUM ( Quarterly[revenue_inr_bn] )
+		formatString: #,0.0
+		displayFolder: Official KPIs
+		lineageTag: d248b12d-173a-5551-887d-e6d8c7e0c24a
+
+	measure 'Adj EBITDA (INR bn)' = SUM ( Quarterly[adj_ebitda_inr_bn] )
+		formatString: #,0.00
+		displayFolder: Official KPIs
+		lineageTag: ec6c6964-b95e-5081-b254-668bcab9d8da
+
+	measure 'Contribution (INR bn)' = SUM ( Quarterly[contribution_inr_bn] )
+		formatString: #,0.00
+		displayFolder: Official KPIs
+		lineageTag: 5a29f5a9-299c-59a8-b7fe-4481af254ff6
+
+	measure 'Gross Profit (INR bn)' = SUM ( Quarterly[gross_profit_inr_bn] )
+		formatString: #,0.00
+		displayFolder: Official KPIs
+		lineageTag: 3ebda7b4-5faf-50ac-94d6-38788b69c3cb
+
+	measure 'Orders (mn)' = SUM ( Quarterly[orders_mn] )
+		formatString: #,0.0
+		displayFolder: Official KPIs
+		lineageTag: 3e6f8fdc-368c-58e8-a7d1-87c0ca308b4a
+
+	measure 'Avg Monthly Customers (mn)' = SUM ( Quarterly[avg_mtc_mn] )
+		formatString: #,0.0
+		displayFolder: Official KPIs
+		lineageTag: bd3a0118-aab8-5fa0-9621-5a33406532dc
+
+	measure 'Stores (end of period)' = SUM ( Quarterly[stores_eop] )
+		formatString: #,0
+		displayFolder: Official KPIs
+		lineageTag: 504dc28e-8211-5221-b438-92dad0549284
+
+	measure 'AOV (INR)' = SUM ( Quarterly[aov_inr] )
+		formatString: #,0
+		displayFolder: Official KPIs
+		lineageTag: 6cb92b28-a77e-5ca2-98c1-87ec50851ca5
+
+	measure 'Net AOV (INR)' = SUM ( Quarterly[net_aov_inr] )
+		formatString: #,0
+		displayFolder: Official KPIs
+		lineageTag: f15d24fb-5e72-5e3c-8d28-03164af8aa52
+
+	measure 'NOV per Store per Day (INR k)' = SUM ( Quarterly[nov_per_store_day_inr_k] )
+		formatString: #,0
+		displayFolder: Official KPIs
+		lineageTag: ddd39a1b-2ff7-5486-a730-97c55e755340
+
+	measure 'Delivery Partners (k)' = SUM ( Quarterly[avg_delivery_partners_k] )
+		formatString: #,0
+		displayFolder: Official KPIs
+		lineageTag: b597dabf-f7d2-5e0a-9f2f-2823dc3c9449
+
+	measure 'Adj EBITDA % of NOV' = DIVIDE ( [Adj EBITDA (INR bn)], [NOV (INR bn)] )
+		formatString: 0.0%
+		displayFolder: Ratios
+		lineageTag: 67773320-b9d4-5a2b-9cb0-e54084739b44
+
+	measure 'Contribution % of NOV' = DIVIDE ( [Contribution (INR bn)], [NOV (INR bn)] )
+		formatString: 0.0%
+		displayFolder: Ratios
+		lineageTag: ec81fa0e-907f-5d5f-b89c-cfb99eb260cf
+
+	measure 'Gross Margin % of NOV' = DIVIDE ( [Gross Profit (INR bn)], [NOV (INR bn)] )
+		formatString: 0.0%
+		displayFolder: Ratios
+		lineageTag: 13f47f0d-5df5-54d0-9d28-679f478972df
+
+	measure 'Orders per Customer per Month' = DIVIDE ( [Orders (mn)], [Avg Monthly Customers (mn)] * 3 )
+		formatString: 0.00
+		displayFolder: Ratios
+		lineageTag: 8f4bb6cb-610a-54d2-8da4-0f4054e93120
+
+	measure 'Latest Quarter' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( SELECTEDVALUE ( Quarterly[quarter] ), REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		displayFolder: Latest
+		lineageTag: e4ac25ba-cc2f-53cb-87f2-26099bf0e1a6
+
+	measure 'Latest NOV' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [NOV (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: eb6c58ad-f964-588d-8e97-20af81f50a82
+
+	measure 'Latest Revenue' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Revenue (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 2857a2ef-95a2-5afb-8f18-2f7bce8cf25c
+
+	measure 'Latest Adj EBITDA' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Adj EBITDA (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.00
+		displayFolder: Latest
+		lineageTag: 3bdb6813-3a60-56f3-a4cf-6d3560058a08
+
+	measure 'Latest Orders' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Orders (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 9a9ac5d9-c646-5d63-85f0-53bec599060a
+
+	measure 'Latest Customers' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Avg Monthly Customers (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 76dcc263-7c69-5ef4-8165-39a6a0ff8d3a
+
+	measure 'Latest Stores' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0
+		displayFolder: Latest
+		lineageTag: 453c507e-b0c1-5e5b-b7e0-ecbb3307f8b4
+
+	measure 'Latest Net AOV' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Net AOV (INR)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0
+		displayFolder: Latest
+		lineageTag: bc28c90b-0442-5582-9c7e-8ddc09eee100
+
+	measure 'NOV QoQ %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [NOV (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [NOV (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: Latest
+		lineageTag: 3453cb9b-fcff-548b-90b0-b2bfec108cee
+
+	measure 'Orders YoY %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Orders (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Orders (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: Latest
+		lineageTag: 6126d59a-35ef-5f1d-81d5-10dcbf149048
+
+	measure 'Stores Added (last 4 qtrs)' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN cur - prev
+		formatString: #,0
+		displayFolder: Latest
+		lineageTag: cb39cbe0-3526-55c1-8346-015bfe591ebf
+
+	measure 'Latest Delivery Partners (k)' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Delivery Partners (k)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0
+		displayFolder: Latest
+		lineageTag: 15b3291f-748d-52db-8389-f49f65d29b78
+
+	measure 'NOV per Store (Annualised, INR mn)' = DIVIDE ( [Latest NOV] * 4 * 1000, [Latest Stores] )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 7c61ad18-d1ac-5a5a-ac64-25f52401532f
+
+	measure 'NOV YoY %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [NOV (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [NOV (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: Latest
+		lineageTag: d947337f-0498-5f18-b2fe-58175689a48d
+
+	/// Contribution in INR per order (INR bn x 1000 / orders mn)
+	measure 'Contribution per Order (INR)' = DIVIDE ( [Contribution (INR bn)] * 1000, [Orders (mn)] )
+		formatString: #,0.0
+		displayFolder: Unit economics
+		lineageTag: 720fadad-be0e-5948-8ae7-4dd134ff38a5
+
+	/// Adjusted EBITDA in INR per order
+	measure 'Adj EBITDA per Order (INR)' = DIVIDE ( [Adj EBITDA (INR bn)] * 1000, [Orders (mn)] )
+		formatString: #,0.0
+		displayFolder: Unit economics
+		lineageTag: c8c46a62-2204-527c-a305-66b872a56757
+
+	measure 'Latest Contribution per Order' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Contribution per Order (INR)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 16530fe3-fd76-54d0-bc4a-e1b9d630f908
+
+	measure 'Latest Adj EBITDA per Order' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Adj EBITDA per Order (INR)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: #,0.0
+		displayFolder: Latest
+		lineageTag: 0639237e-4315-5397-8c42-55748a1d0f61
+
+	measure 'Latest Adj EBITDA Margin' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( [Adj EBITDA % of NOV], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		formatString: 0.00%
+		displayFolder: Latest
+		lineageTag: 7f270081-2be1-5c53-8809-2da34656eb91
+
+	measure 'Revenue QoQ %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Revenue (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Revenue (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: dc95240d-b003-536f-8d31-8d87852e5b24
+
+	measure 'Orders QoQ %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Orders (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Orders (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: 17947531-00c6-5354-a9df-cd298a95a39c
+
+	measure 'Customers QoQ %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Avg Monthly Customers (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Avg Monthly Customers (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: 0cb2717e-fa03-5c29-bf3e-6d07a2150bd5
+
+	measure 'Stores QoQ %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: 86ecbcc8-bd1d-555e-af63-e6ae7feff99b
+
+	measure 'Adj EBITDA QoQ Change (INR bn)' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Adj EBITDA (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Adj EBITDA (INR bn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 1 ) RETURN IF ( NOT ISBLANK ( prev ), cur - prev )
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: QoQ / YoY
+		lineageTag: e6d63acb-35ca-5f04-b8ac-75ce99769d62
+
+	measure 'Stores YoY %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Stores (end of period)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: b95028b9-7a29-5ac2-b2ce-1c1e2bb7ec69
+
+	measure 'Customers YoY %' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Avg Monthly Customers (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Avg Monthly Customers (mn)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN DIVIDE ( cur - prev, prev )
+		formatString: 0.0%
+		displayFolder: QoQ / YoY
+		lineageTag: 732caa65-4ae7-59c5-b966-74c39bf52dc4
+
+	measure 'Contribution per Order YoY Change (INR)' = VAR mx = MAX ( Quarterly[quarter_index] ) VAR cur = CALCULATE ( [Contribution per Order (INR)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx ) VAR prev = CALCULATE ( [Contribution per Order (INR)], REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx - 4 ) RETURN IF ( NOT ISBLANK ( prev ), cur - prev )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: QoQ / YoY
+		lineageTag: fbd9a032-6834-558c-8749-a7e6edcc3555
+
+	measure 'Revenue Basis Note' = VAR mx = MAX ( Quarterly[quarter_index] ) RETURN IF ( mx >= 14, "Revenue from Q2FY26 includes the full value of goods sold (own-inventory model), so revenue growth is not like-for-like. Use NOV growth for comparisons.", "Revenue is commission-based in this range (pre own-inventory model)." )
+		displayFolder: Notes
+		lineageTag: 41df825c-b4e8-53d1-a4e7-cc00bb2a08ee
+
+	measure 'Selected Range' = VAR mn = MIN ( Quarterly[quarter_index] ) VAR mx = MAX ( Quarterly[quarter_index] ) RETURN CALCULATE ( MIN ( Quarterly[quarter] ), REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mn ) & " to " & CALCULATE ( MIN ( Quarterly[quarter] ), REMOVEFILTERS ( Quarterly ), Quarterly[quarter_index] = mx )
+		displayFolder: Titles
+		lineageTag: 47c4148d-73b3-5342-b0ba-f4914704d2de
+
+	measure 'Title NOV' = "Net order value (INR bn) and YoY growth, " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: a91d4b96-5491-5f6d-a1c4-e3d99054e3e2
+
+	measure 'Title EBITDA' = "Adjusted EBITDA (INR bn), " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: 6f1a8e19-1681-5835-a0f2-9d3e1c03e463
+
+	measure 'Title Orders' = "Orders per quarter (mn), " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: 77c277dd-8a66-55c6-abe3-32f9a3931404
+
+	measure 'Title Customers' = "Avg monthly transacting customers (mn), " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: 4f4e5e28-a255-5e11-8e09-5dfe6980fe84
+
+	measure 'Title Stores' = "Dark stores at quarter end, " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: 9ce7617a-3cb6-54b0-a6dc-ce350ce88999
+
+	measure 'Title Margins' = "Margins as % of NOV, " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: 2927bbc8-3140-5acd-9add-5b07bb84e325
+
+	measure 'Title Per Order' = "Contribution and Adj EBITDA per order (INR), " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: e1461e2f-2257-5aef-bdc1-28c58ed9b5f8
+
+	measure 'Title Growth Race' = "YoY growth: stores vs orders vs customers, " & [Selected Range]
+		displayFolder: Titles
+		lineageTag: d48def40-ea24-56d6-8a5a-0db831ccbb00
+
+	measure 'Color Latest Quarter' = VAR cur = SELECTEDVALUE ( Quarterly[quarter_index] ) VAR mx = CALCULATE ( MAX ( Quarterly[quarter_index] ), ALLSELECTED ( Quarterly ) ) RETURN IF ( 0 < 0, "#D64545", IF ( cur = mx, "#0C831F", "#9CCBA4" ) )
+		displayFolder: Design
+		lineageTag: 8622b29a-d062-5aad-bb92-d8270b4ff161
+
+	measure 'Color Adj EBITDA' = VAR cur = SELECTEDVALUE ( Quarterly[quarter_index] ) VAR mx = CALCULATE ( MAX ( Quarterly[quarter_index] ), ALLSELECTED ( Quarterly ) ) RETURN IF ( [Adj EBITDA (INR bn)] < 0, "#D64545", IF ( cur = mx, "#0C831F", "#9CCBA4" ) )
+		displayFolder: Design
+		lineageTag: 691b2e88-e6c3-57e8-9061-10e11d3e0e60
+
+	column quarter
+		dataType: string
+		lineageTag: 777f790b-e721-5cac-881e-d58f1806d900
+		summarizeBy: none
+		sourceColumn: quarter
+		sortByColumn: quarter_index
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 71049023-fcc9-5e94-a5cb-db8c51635939
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: b9f14e90-5fdb-5325-b3c4-ca0febbc249d
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = User
+
+	column quarter_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 790027f2-a2e3-5a6f-82b6-58bbc01c8a46
+		summarizeBy: none
+		sourceColumn: quarter_end_date
+
+		annotation SummarizationSetBy = User
+
+	column quarter_index
+		dataType: int64
+		lineageTag: 6f95f6e8-6feb-5ac4-a01c-ab24a9df2d83
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+		annotation SummarizationSetBy = User
+
+	column gov_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aba1ca25-5e13-5319-93d7-b558c0482c51
+		summarizeBy: sum
+		sourceColumn: gov_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column nov_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2c700f9f-a3a1-5ae6-88ad-60f01f2fd2b5
+		summarizeBy: sum
+		sourceColumn: nov_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column revenue_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec054644-c077-5604-aa6c-9608df8afa38
+		summarizeBy: sum
+		sourceColumn: revenue_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column gross_profit_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 44df245d-49e7-5e5a-a3e3-a2a5a963804d
+		summarizeBy: sum
+		sourceColumn: gross_profit_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column contribution_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5488b77-dd2b-52fa-9d69-c74a7973409e
+		summarizeBy: sum
+		sourceColumn: contribution_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column adj_ebitda_inr_bn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 965af30f-9c07-5eef-b2a5-87b4cdc0439c
+		summarizeBy: sum
+		sourceColumn: adj_ebitda_inr_bn
+
+		annotation SummarizationSetBy = User
+
+	column orders_mn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e7291c58-032c-5699-9455-d4430a81fcd2
+		summarizeBy: sum
+		sourceColumn: orders_mn
+
+		annotation SummarizationSetBy = User
+
+	column aov_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4e88bf24-857d-5358-b375-ac82a86586d9
+		summarizeBy: sum
+		sourceColumn: aov_inr
+
+		annotation SummarizationSetBy = User
+
+	column net_aov_inr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7cfa4088-0bcd-573c-8a14-9a82646b9bd9
+		summarizeBy: sum
+		sourceColumn: net_aov_inr
+
+		annotation SummarizationSetBy = User
+
+	column avg_mtc_mn
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b7bbe70c-fd4f-5e91-b424-520fa02867d3
+		summarizeBy: sum
+		sourceColumn: avg_mtc_mn
+
+		annotation SummarizationSetBy = User
+
+	column avg_delivery_partners_k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ee80d4b7-0060-54c1-a6e7-d56aefdd3ed9
+		summarizeBy: sum
+		sourceColumn: avg_delivery_partners_k
+
+		annotation SummarizationSetBy = User
+
+	column gov_per_store_day_inr_k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c2db26c5-b560-553a-8f01-79539ee64cfe
+		summarizeBy: sum
+		sourceColumn: gov_per_store_day_inr_k
+
+		annotation SummarizationSetBy = User
+
+	column nov_per_store_day_inr_k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5dd26be3-10cb-58ee-9363-751e469f5952
+		summarizeBy: sum
+		sourceColumn: nov_per_store_day_inr_k
+
+		annotation SummarizationSetBy = User
+
+	column stores_eop
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed066d71-aadf-5099-9eeb-36d2805895cd
+		summarizeBy: sum
+		sourceColumn: stores_eop
+
+		annotation SummarizationSetBy = User
+
+	column note
+		dataType: string
+		lineageTag: a6099c24-0f51-5cf2-bde7-dd31415cb646
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: b2195b3b-7fec-58a1-b6f6-877dc96c9db5
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	partition Quarterly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "blinkit_quarterly_performance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"quarter", type text}, {"fiscal_year", type text}, {"fiscal_quarter", type text}, {"quarter_end_date", type date}, {"quarter_index", Int64.Type}, {"gov_inr_bn", type number}, {"nov_inr_bn", type number}, {"revenue_inr_bn", type number}, {"gross_profit_inr_bn", type number}, {"contribution_inr_bn", type number}, {"adj_ebitda_inr_bn", type number}, {"orders_mn", type number}, {"aov_inr", type number}, {"net_aov_inr", type number}, {"avg_mtc_mn", type number}, {"avg_delivery_partners_k", type number}, {"gov_per_store_day_inr_k", type number}, {"nov_per_store_day_inr_k", type number}, {"stores_eop", Int64.Type}, {"note", type text}, {"source", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

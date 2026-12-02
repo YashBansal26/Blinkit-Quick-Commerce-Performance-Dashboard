@@ -1,0 +1,65 @@
+/// Date table for the simulated order period (Apr-Sep 2026)
+table Calendar
+	lineageTag: 2a47d284-1625-5d9c-8a00-059cd9a68f0c
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: dec53501-eae5-5da2-a799-c7d1a7687889
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 89b54d3e-f935-5a94-970e-8057e3433f15
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: e26a0fe5-217b-5639-9efb-f54549edbde2
+		summarizeBy: none
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 036cfff9-fe2f-51f8-9b35-b0ea77bb1665
+		summarizeBy: none
+		sourceColumn: [Weekday]
+		sortByColumn: WeekdayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		dataType: int64
+		formatString: 0
+		lineageTag: ccc8915e-cea2-5b88-8c4e-4d9109fed2a5
+		summarizeBy: none
+		sourceColumn: [WeekdayNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Quarter'
+		dataType: string
+		lineageTag: d92faded-0ab6-5ae0-bc7c-2157f766f63f
+		summarizeBy: none
+		sourceColumn: [Fiscal Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = ADDCOLUMNS ( CALENDAR ( DATE ( 2026, 4, 1 ), DATE ( 2026, 9, 30 ) ), "Month", FORMAT ( [Date], "mmm yyyy" ), "MonthNo", YEAR ( [Date] ) * 100 + MONTH ( [Date] ), "Weekday", FORMAT ( [Date], "ddd" ), "WeekdayNo", WEEKDAY ( [Date], 2 ), "Fiscal Quarter", IF ( MONTH ( [Date] ) <= 6, "Q1FY27", "Q2FY27" ) )
+
+	annotation PBI_Id = 1281c6e9-3000-5a5b-b469-b78cf99e6644
+
